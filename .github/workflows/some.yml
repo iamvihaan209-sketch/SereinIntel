@@ -7,7 +7,7 @@ jobs:
   build-intel:
     runs-on: macos-15-intel
     env:
-      MACOSX_DEPLOYMENT_TARGET: "12.0"
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
 
     steps:
       - name: Checkout repository
@@ -17,6 +17,9 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: x86_64-apple-darwin
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
 
       - name: Build release binary
         run: cargo build --release --target x86_64-apple-darwin
